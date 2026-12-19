@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qsignt-deepsuki"
+version = "0.1.0"
+description = "DeepSuki-QSign 协议到 QsigNT 的 FastAPI 桥接层"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+qsignt-deepsuki = "qsignt_deepsuki.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["qsignt_deepsuki"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
